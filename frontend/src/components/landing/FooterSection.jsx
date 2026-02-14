@@ -62,9 +62,9 @@ export const FooterSection = ({ config }) => (
           <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
             {["Status", "Game Modes", "Features", "Arsenal", "Team", "Roadmap", "FAQ"].map((s, idx) => (
               <button key={idx} onClick={() => document.querySelector(`#${s.toLowerCase().replace(/ /g, "")}`  )?.scrollIntoView({ behavior: "smooth" })}
-                style={{ background: "none", border: "none", padding: 0, fontFamily: "'Inter', sans-serif", fontSize: "0.82rem", fontWeight: 400, color: "var(--text-secondary)", cursor: "pointer", textAlign: "left", transition: "color 0.3s ease" }}
+                style={{ background: "none", border: "none", padding: 0, fontFamily: "'Inter', sans-serif", fontSize: "0.82rem", fontWeight: 500, color: "#9aab9a", cursor: "pointer", textAlign: "left", transition: "color 0.3s ease" }}
                 onMouseEnter={(e) => (e.currentTarget.style.color = "var(--brand-primary)")}
-                onMouseLeave={(e) => (e.currentTarget.style.color = "var(--text-secondary)")}
+                onMouseLeave={(e) => (e.currentTarget.style.color = "#9aab9a")}
               >
                 {s}
               </button>
