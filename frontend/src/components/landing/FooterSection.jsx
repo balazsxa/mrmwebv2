@@ -31,9 +31,9 @@ export const FooterSection = ({ config }) => (
           <h4 style={{ fontFamily: "'Rajdhani', sans-serif", fontWeight: 700, fontSize: "0.8rem", color: "var(--text-white)", textTransform: "uppercase", letterSpacing: "0.1em", marginBottom: "16px" }}>Quick Links</h4>
           <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
             {config.footer.quickLinks.map((link, idx) => (
-              <a key={idx} href={link.url} target="_blank" rel="noopener noreferrer" style={{ fontFamily: "'Inter', sans-serif", fontSize: "0.82rem", fontWeight: 400, color: "var(--text-secondary)", textDecoration: "none", display: "inline-flex", alignItems: "center", gap: "5px", transition: "color 0.3s ease" }}
+              <a key={idx} href={link.url} target="_blank" rel="noopener noreferrer" style={{ fontFamily: "'Inter', sans-serif", fontSize: "0.82rem", fontWeight: 500, color: "#9aab9a", textDecoration: "none", display: "inline-flex", alignItems: "center", gap: "5px", transition: "color 0.3s ease" }}
                 onMouseEnter={(e) => (e.currentTarget.style.color = "var(--brand-primary)")}
-                onMouseLeave={(e) => (e.currentTarget.style.color = "var(--text-secondary)")}
+                onMouseLeave={(e) => (e.currentTarget.style.color = "#9aab9a")}
               >
                 {link.label} <ExternalLink size={11} />
               </a>
