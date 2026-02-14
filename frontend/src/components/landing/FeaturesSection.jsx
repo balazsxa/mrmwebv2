@@ -1,149 +1,160 @@
-import React from "react";
+import React, { useState } from "react";
 import {
-  Zap,
   Crosshair,
   Shield,
-  Lock,
+  TrendingUp,
+  Cpu,
+  Users,
   Trophy,
+  Target,
+  Zap,
+  Bomb,
+  Car,
+  Swords,
   Settings,
+  Palette,
+  Package,
+  Award,
+  Gift,
+  BarChart3,
+  ChevronUp,
+  Star,
+  Calendar,
+  Medal,
+  ShieldCheck,
+  ShieldAlert,
+  Monitor,
+  Wifi,
+  Flag,
+  Map,
+  Mic,
+  Eye,
+  Flame,
+  Coins,
+  Box,
+  Lock,
 } from "lucide-react";
 
-const iconMap = {
-  Zap,
-  Crosshair,
-  Shield,
-  Lock,
-  Trophy,
-  Settings,
+const allIcons = {
+  Crosshair, Shield, TrendingUp, Cpu, Users, Trophy, Target, Zap, Bomb, Car,
+  Swords, Settings, Palette, Package, Award, Gift, BarChart3, ChevronUp, Star,
+  Calendar, Medal, ShieldCheck, ShieldAlert, Monitor, Wifi, Flag, Map, Mic,
+  Eye, Flame, Coins, Box, Lock,
 };
 
 export const FeaturesSection = ({ config }) => {
+  const [activeCategory, setActiveCategory] = useState(0);
+  const categories = config.featureCategories;
+  const currentCategory = categories[activeCategory];
+
   return (
     <section
       id="features"
-      style={{
-        padding: "96px 0",
-        position: "relative",
-      }}
+      style={{ padding: "96px 0", position: "relative" }}
     >
-      {/* Subtle separator line */}
-      <div
-        style={{
-          position: "absolute",
-          top: 0,
-          left: "50%",
-          transform: "translateX(-50%)",
-          width: "80%",
-          maxWidth: "1200px",
-          height: "1px",
-          background:
-            "linear-gradient(90deg, transparent, rgba(63,72,22,0.4), transparent)",
-        }}
-      />
+      <div className="section-divider" style={{ marginBottom: "96px" }} />
 
       <div className="section-container">
-        <div
-          className="fade-in-up"
-          style={{ textAlign: "center", marginBottom: "56px" }}
-        >
+        <div className="fade-in-up" style={{ textAlign: "center", marginBottom: "48px" }}>
           <span
             style={{
-              fontFamily: "'Inter', sans-serif",
-              fontSize: "0.75rem",
-              fontWeight: 600,
+              fontFamily: "'Rajdhani', sans-serif",
+              fontSize: "0.8rem",
+              fontWeight: 700,
               color: "var(--brand-primary)",
               textTransform: "uppercase",
-              letterSpacing: "0.15em",
+              letterSpacing: "0.2em",
             }}
           >
-            Why Moonrise
+            36 Features
           </span>
           <h2
             style={{
-              fontFamily: "'Inter', sans-serif",
-              fontWeight: 900,
-              fontSize: "clamp(2rem, 4vw, 3rem)",
+              fontFamily: "'Rajdhani', sans-serif",
+              fontWeight: 700,
+              fontSize: "clamp(2.2rem, 4vw, 3.5rem)",
               color: "var(--text-white)",
               textTransform: "uppercase",
               marginTop: "8px",
-              letterSpacing: "-0.03em",
+              letterSpacing: "-0.02em",
             }}
           >
             Server Features
           </h2>
         </div>
 
+        {/* Category tabs */}
+        <div
+          className="fade-in-up"
+          style={{
+            display: "flex",
+            gap: "8px",
+            flexWrap: "wrap",
+            justifyContent: "center",
+            marginBottom: "40px",
+          }}
+        >
+          {categories.map((cat, idx) => (
+            <button
+              key={idx}
+              className={`category-tab ${idx === activeCategory ? "active" : ""}`}
+              onClick={() => setActiveCategory(idx)}
+            >
+              {cat.category}
+            </button>
+          ))}
+        </div>
+
+        {/* Features grid */}
         <div
           className="fade-in-up"
           style={{
             display: "grid",
             gridTemplateColumns: "repeat(3, 1fr)",
-            gap: "20px",
+            gap: "16px",
           }}
         >
-          {config.features.map((feature, idx) => {
-            const IconComponent = iconMap[feature.icon] || Zap;
+          {currentCategory.features.map((feature, idx) => {
+            const Icon = allIcons[feature.icon] || Zap;
             return (
               <div
-                key={idx}
-                className="glass-panel"
-                style={{
-                  padding: "32px 28px",
-                  transition:
-                    "border-color 0.4s ease, transform 0.3s ease",
-                  cursor: "default",
-                }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.borderColor =
-                    "rgba(217, 251, 6, 0.25)";
-                  e.currentTarget.style.transform = "translateY(-4px)";
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.borderColor =
-                    "rgba(217, 251, 6, 0.12)";
-                  e.currentTarget.style.transform = "translateY(0)";
-                }}
+                key={`${activeCategory}-${idx}`}
+                className="glass-panel-hover"
+                style={{ padding: "28px 24px" }}
               >
-                {/* Icon */}
                 <div
                   style={{
-                    width: "44px",
-                    height: "44px",
-                    borderRadius: "12px",
-                    background: "rgba(63, 72, 22, 0.3)",
-                    border: "1px solid var(--border-medium)",
+                    width: "40px",
+                    height: "40px",
+                    borderRadius: "10px",
+                    background: "rgba(0, 255, 65, 0.08)",
+                    border: "1px solid rgba(0, 255, 65, 0.12)",
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "center",
-                    marginBottom: "20px",
+                    marginBottom: "16px",
                   }}
                 >
-                  <IconComponent
-                    size={20}
-                    style={{ color: "var(--brand-primary)" }}
-                  />
+                  <Icon size={18} style={{ color: "var(--brand-primary)" }} />
                 </div>
-
-                {/* Title */}
                 <h3
                   style={{
-                    fontFamily: "'Inter', sans-serif",
+                    fontFamily: "'Rajdhani', sans-serif",
                     fontWeight: 700,
                     fontSize: "1.05rem",
                     color: "var(--text-white)",
-                    marginBottom: "10px",
-                    letterSpacing: "-0.02em",
+                    marginBottom: "8px",
+                    textTransform: "uppercase",
+                    letterSpacing: "-0.01em",
                   }}
                 >
                   {feature.title}
                 </h3>
-
-                {/* Description */}
                 <p
                   style={{
                     fontFamily: "'Inter', sans-serif",
-                    fontSize: "0.85rem",
-                    fontWeight: 500,
+                    fontSize: "0.82rem",
+                    fontWeight: 400,
                     color: "var(--text-secondary)",
                     lineHeight: 1.5,
                   }}
@@ -154,17 +165,30 @@ export const FeaturesSection = ({ config }) => {
             );
           })}
         </div>
+
+        {/* Total feature count */}
+        <div
+          className="fade-in-up"
+          style={{
+            textAlign: "center",
+            marginTop: "32px",
+            fontFamily: "'Inter', sans-serif",
+            fontSize: "0.8rem",
+            color: "var(--text-muted)",
+          }}
+        >
+          Showing {currentCategory.features.length} of {categories.reduce((acc, c) => acc + c.features.length, 0)} total features
+        </div>
       </div>
 
-      {/* Responsive */}
       <style>{`
         @media (max-width: 991px) {
-          #features .fade-in-up > div {
+          #features .fade-in-up:nth-child(3) > div {
             grid-template-columns: repeat(2, 1fr) !important;
           }
         }
         @media (max-width: 600px) {
-          #features .fade-in-up > div {
+          #features .fade-in-up:nth-child(3) > div {
             grid-template-columns: 1fr !important;
           }
         }
