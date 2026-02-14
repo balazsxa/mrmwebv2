@@ -2,16 +2,19 @@ import React, { useEffect } from "react";
 import { CONFIG } from "../data/mock";
 import { Navbar } from "../components/landing/Navbar";
 import { HeroSection } from "../components/landing/HeroSection";
+import { StatsSection } from "../components/landing/StatsSection";
 import { ServerStatus } from "../components/landing/ServerStatus";
+import { GameModesSection } from "../components/landing/GameModesSection";
+import { FeaturesSection } from "../components/landing/FeaturesSection";
+import { ArsenalSection } from "../components/landing/ArsenalSection";
 import { CommunitySection } from "../components/landing/CommunitySection";
 import { TeamSection } from "../components/landing/TeamSection";
 import { RoadmapSection } from "../components/landing/RoadmapSection";
-import { FeaturesSection } from "../components/landing/FeaturesSection";
+import { FAQSection } from "../components/landing/FAQSection";
 import { FooterSection } from "../components/landing/FooterSection";
 
 export default function LandingPage() {
   useEffect(() => {
-    // Intersection Observer for fade-in animations
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -20,7 +23,7 @@ export default function LandingPage() {
           }
         });
       },
-      { threshold: 0.1, rootMargin: "0px 0px -50px 0px" }
+      { threshold: 0.08, rootMargin: "0px 0px -40px 0px" }
     );
 
     const elements = document.querySelectorAll(".fade-in-up");
@@ -37,23 +40,24 @@ export default function LandingPage() {
         position: "relative",
       }}
     >
-      {/* Background ambient glow */}
       <div className="bg-glow" />
+      <div className="noise-overlay" />
 
-      {/* Navigation */}
       <Navbar config={CONFIG} />
 
-      {/* Sections */}
       <main style={{ position: "relative", zIndex: 1 }}>
         <HeroSection config={CONFIG} />
+        <StatsSection config={CONFIG} />
         <ServerStatus config={CONFIG} />
+        <GameModesSection config={CONFIG} />
         <FeaturesSection config={CONFIG} />
+        <ArsenalSection config={CONFIG} />
         <CommunitySection config={CONFIG} />
         <TeamSection config={CONFIG} />
         <RoadmapSection config={CONFIG} />
+        <FAQSection config={CONFIG} />
       </main>
 
-      {/* Footer */}
       <FooterSection config={CONFIG} />
     </div>
   );
