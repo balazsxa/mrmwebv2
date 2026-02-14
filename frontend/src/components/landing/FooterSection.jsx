@@ -2,7 +2,7 @@ import React from "react";
 import { ExternalLink } from "lucide-react";
 
 export const FooterSection = ({ config }) => (
-  <footer style={{ position: "relative", zIndex: 1, borderTop: "1px solid rgba(0,255,65,0.08)", padding: "64px 0 32px", marginTop: "48px", background: "var(--bg-section)" }}>
+  <footer style={{ position: "relative", zIndex: 1, borderTop: "1px solid rgba(0,255,65,0.1)", padding: "64px 0 32px", marginTop: "48px", background: "rgba(10,15,10,0.95)" }}>
     <div className="section-container">
       <div style={{ display: "grid", gridTemplateColumns: "2fr 1fr 1fr 1fr", gap: "40px", marginBottom: "48px" }} className="footer-grid">
         {/* Brand */}
